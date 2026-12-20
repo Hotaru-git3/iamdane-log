@@ -191,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((service) => {
         const preview = service.img
           ? `<img src="${service.img}" width="800" height="${service.imgHeight || 450}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="${service.alt}" />`
-          : `<div class="w-full h-full bg-[#0a0a0a] p-4 font-mono text-sm text-emerald-400 space-y-2">${service.panel
+          : `<div class="w-full h-full bg-[#0a0a0a] p-4 font-mono text-sm text-emerald-400 flex flex-col justify-center space-y-2">${service.panel
               .map((line) => `<p>&gt; ${line}</p>`)
               .join("")}</div>`;
         return `
