@@ -127,7 +127,9 @@ document.addEventListener("DOMContentLoaded", () => {
       url: "https://nihon.iamdane.me",
       desc: "my own app for learning Japanese. vocab, kanji, grammar and spaced repetition, built for the JLPT grind",
       cta: "Open Nihongo Note",
-      panel: ["kotoba / kanji / bunpou", "SM-2 spaced repetition", "target: JLPT N3"],
+      img: "./public/nihon.webp",
+      alt: "Nihongo Note Dashboard Preview",
+      imgHeight: 400,
     },
     {
       badge: "Finance AI",
@@ -135,7 +137,9 @@ document.addEventListener("DOMContentLoaded", () => {
       url: "https://rupiahku.iamdane.me",
       desc: "AI-powered personal finance for Indonesian students. track the money before it tracks you",
       cta: "Open RupiahKu",
-      panel: ["catat pemasukan dan pengeluaran", "analisis dan saran AI", "buat mahasiswa Indonesia"],
+      img: "./public/rupiahku.webp",
+      alt: "RupiahKu Dashboard Preview",
+      imgHeight: 400,
     },
     {
       badge: "Jellyfin",
