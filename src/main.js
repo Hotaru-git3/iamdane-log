@@ -112,6 +112,113 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
+
+
+  const copyEmail = document.getElementById("copy-email");
+  copyEmail?.addEventListener("click", () => {
+    navigator.clipboard?.writeText("zidanesolahudin123@gmail.com");
+  });
+
+  // Network cards, rendered from data so adding a service is one entry.
+  const services = [
+    {
+      badge: "Japanese SRS",
+      host: "nihon.iamdane.me",
+      url: "https://nihon.iamdane.me",
+      desc: "my own app for learning Japanese. vocab, kanji, grammar and spaced repetition, built for the JLPT grind",
+      cta: "Open Nihongo Note",
+      panel: ["kotoba / kanji / bunpou", "SM-2 spaced repetition", "target: JLPT N3"],
+    },
+    {
+      badge: "Finance AI",
+      host: "rupiahku.iamdane.me",
+      url: "https://rupiahku.iamdane.me",
+      desc: "AI-powered personal finance for Indonesian students. track the money before it tracks you",
+      cta: "Open RupiahKu",
+      panel: ["catat pemasukan dan pengeluaran", "analisis dan saran AI", "buat mahasiswa Indonesia"],
+    },
+    {
+      badge: "Jellyfin",
+      host: "nonton.iamdane.me",
+      url: "https://nonton.iamdane.me",
+      desc: "self-hosting my own cinematic universe. no subscriptions, just vibes",
+      cta: "Launch Stream",
+      img: "./public/jellyfin.webp",
+      alt: "Jellyfin Preview",
+    },
+    {
+      badge: "AniList",
+      host: "anime.iamdane.me",
+      url: "https://anime.iamdane.me",
+      desc: "just a clean way to check what i'm watching. cleaner than MAL and zero bloat",
+      cta: "Browse Anime",
+      img: "./public/anime.webp",
+      alt: "Anime Preview",
+    },
+    {
+      badge: "Uptime",
+      host: "status.iamdane.me",
+      url: "https://status.iamdane.me",
+      desc: "checking the pulse of the servers. if it's green, we're eating good twin",
+      cta: "Check Status",
+      img: "./public/status.webp",
+      alt: "Status Preview",
+    },
+    {
+      badge: "Dashboard",
+      host: "productivity.iamdane.me",
+      url: "https://productivity.iamdane.me",
+      desc: "touch grass \u2014 personal dashboard for focus and productivity tools.",
+      cta: "Go Productive",
+      img: "./public/productivity.webp",
+      alt: "Productivity Preview",
+      imgHeight: 365,
+    },
+    {
+      badge: "Music",
+      host: "music.iamdane.me",
+      url: "https://music.iamdane.me",
+      desc: "feeling sad? or happy? just listen to the music lol \u2014 personal audio stream.",
+      cta: "Listen Now",
+      img: "./public/music.webp",
+      alt: "Music Preview",
+    },
+  ];
+
+  const grid = document.getElementById("network-grid");
+  if (grid) {
+    grid.innerHTML = services
+      .map((service) => {
+        const preview = service.img
+          ? `<img src="${service.img}" width="800" height="${service.imgHeight || 450}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="${service.alt}" />`
+          : `<div class="w-full h-full bg-[#0a0a0a] p-4 font-mono text-sm text-emerald-400 space-y-2">${service.panel
+              .map((line) => `<p>&gt; ${line}</p>`)
+              .join("")}</div>`;
+        return `
+            <a data-reveal href="${service.url}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-gray-300 flex flex-col h-full">
+              <div class="p-5 pb-2">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">${service.badge}</span>
+                </div>
+                <h3 class="text-lg font-semibold mb-1 group-hover:text-emerald-700 transition-colors">${service.host}</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">${service.desc}</p>
+              </div>
+              <div class="px-5 pb-4 mt-auto">
+                <div class="h-36 w-full rounded-lg overflow-hidden bg-gray-100 border border-gray-200">${preview}</div>
+              </div>
+              <div class="px-5 py-3 border-t border-gray-100 bg-gray-50/40">
+                <span class="inline-flex items-center text-sm font-medium text-gray-700 group-hover:text-black transition-colors">
+                  ${service.cta}
+                  <svg class="w-4 h-4 ml-1 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </span>
+              </div>
+            </a>`;
+      })
+      .join("");
+  }
+
   // Reveal on scroll, skipped entirely for reduced motion.
   if (!reduceMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
