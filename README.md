@@ -34,18 +34,19 @@ is stale.
 npm run build  # tailwindcss -i ./src/input.css -o ./src/output.css --minify
 ```
 
-Deployed on Netlify (site `magnificent-eclair-de3aa2`), configured by
-`netlify.toml`: build command decodes the preview images, then
-`npm run build`, publish directory `.`.
-Every push to `main` deploys automatically.
+Deployed on Cloudflare Pages (project `iamdane-me`,
+https://iamdane-me.pages.dev), connected to this repo. Build command:
+`node scripts/decode-previews.mjs && npm run build`, output directory
+is the repository root. Every push to `main` deploys automatically.
+It moved here from Netlify on 2026-12-20 after the Netlify team's
+credits ran out and production deploys were paused; `netlify.toml`
+is kept only as a record of the old setup.
 
-DNS lives at Cloudflare, external to Netlify:
+DNS lives at Cloudflare:
 
 | Host | Type | Value |
 | --- | --- | --- |
-| `iamdane.me` | A | `75.2.60.5` |
-| `www.iamdane.me` | CNAME | `magnificent-eclair-de3aa2.netlify.app` |
+| `iamdane.me` | CNAME | `iamdane-me.pages.dev` (proxied) |
+| `www.iamdane.me` | CNAME | `iamdane-me.pages.dev` (proxied) |
 
-Both records are DNS-only (Cloudflare proxy off) so Netlify can issue
-and renew the Let's Encrypt certificate. Subdomains are separate
-services and are not part of this repo.
+Subdomains are separate services and are not part of this repo.
