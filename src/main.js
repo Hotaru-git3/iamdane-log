@@ -193,11 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (grid) {
     grid.innerHTML = services
       .map((service) => {
-        const preview = service.img
-          ? `<img src="${service.img}" width="800" height="${service.imgHeight || 450}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="${service.alt}" />`
-          : `<div class="w-full h-full bg-[#0a0a0a] p-4 font-mono text-sm text-emerald-400 flex flex-col justify-center space-y-2">${service.panel
-              .map((line) => `<p>&gt; ${line}</p>`)
-              .join("")}</div>`;
+        const preview = `<img src="${service.img}" width="800" height="${service.imgHeight || 450}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="${service.alt}" />`;
         return `
             <a data-reveal href="${service.url}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-gray-300 flex flex-col h-full">
               <div class="p-5 pb-2">
