@@ -1,1 +1,4 @@
 @import "tailwindcss";
+
+/* Classes toggled from src/main.js at runtime */
+@source inline("shadow-sm opacity-0 opacity-100 translate-y-12 translate-y-0 translate-x-full translate-x-0 transition-all duration-700 ease-out");
